@@ -1,0 +1,12 @@
+CMAKE_MINIMUM_REQUIRED(VERSION 3.5)
+PROJECT(hdr_fusion)
+ENABLE_LANGUAGE(CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_FLAGS_DEBUG "-ggdb3 -O0 -Wall")
+set(CMAKE_CXX_FLAGS_RELEASE "-g -O3 -Wall")
+
+FIND_PACKAGE(OpenCV REQUIRED )
+LINK_LIBRARIES(${OpenCV_LIBS})
+include_directories ("${OpenCV_INCLUDE_DIRS}")
+
+ADD_EXECUTABLE(hdr_fusion fsiv_main_p2.cpp fsiv_funcs.cpp)
